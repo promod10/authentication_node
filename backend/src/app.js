@@ -3,13 +3,14 @@ dotenv.config();
 const cookieParser = require('cookie-parser');
 const cors = require('cors');
 const connectToDb = require('../src/config/db');
+const { connectDB } = require('../src/config/postgresDB');
 
 
 const express = require('express');
 const app = express();
 
 connectToDb();
-
+connectDB();
 app.use(
     cors({
         origin: [process.env.CLIENT_URL],
