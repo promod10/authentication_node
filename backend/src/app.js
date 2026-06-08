@@ -4,7 +4,7 @@ const cookieParser = require('cookie-parser');
 const cors = require('cors');
 const connectToDb = require('../src/config/db');
 const { connectDB } = require('../src/config/postgresDB');
-const errorMiddleware = require('./middlewares/error');
+// const errorMiddleware = require('./middlewares/error');
 
 
 const express = require('express');
@@ -22,7 +22,7 @@ app.use(
 app.use(cookieParser());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(errorMiddleware);
+// app.use(errorMiddleware);
 
 
 app.get('/', (req, res) => res.send('Project Setup Successfully!'));
